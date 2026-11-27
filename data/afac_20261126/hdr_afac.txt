@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+Content-Length: 705225
+Accept-Ranges: bytes
+ETag: "6ae0cefb-ac2c9"
+Last-Modified: Tue, 27 Oct 2026 16:19:07 GMT
+Expires: Fri, 27 Nov 2026 03:00:24 GMT
+Cache-Control: max-age=0, no-cache, no-store
+Pragma: no-cache
+Date: Fri, 27 Nov 2026 03:00:24 GMT
+Connection: keep-alive
+Server-Timing: cdn-cache; desc=MISS
+Server-Timing: edge; dur=59
+Server-Timing: origin; dur=80
+Server-Timing: ak_p; desc="1795748424412_3187123799_3658381019_13890_7115_13_22_-";dur=1
+

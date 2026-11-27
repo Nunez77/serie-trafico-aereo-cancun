@@ -20,3 +20,6 @@ data/sedetur/*.log
 data/retur-q/retur-q_catalogo-oficial_RAW.html
 data/retur-q/retur-q_solidaridad_alojadores.csv
 data/retur-q/retur-q_solidaridad_alojadores.json
+
+# AFAC por versión: el libro no se versiona; sí su sello y procedencia
+data/afac_*/*.xlsx
