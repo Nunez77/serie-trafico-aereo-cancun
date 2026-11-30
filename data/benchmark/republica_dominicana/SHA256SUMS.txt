@@ -1,3 +1,4 @@
+# ALCANCE: sello PARCIAL, medido el 2026-11-30: cubre 19 de 20 archivos de su carpeta, 19 archivos enumerados abajo. NO cubre: FUENTE.md.
 6abfca9872efbf15153c445a9279e96f3836d1bfffc1a69e4219cec4c0141da1  hdr_lleg_nacionalidad_2025.xls.txt
 6ce621eee7b76d01cb6b097f8281a472d26a61f815396ac21b984f71c91a4298  lleg_caracteristicas_2026.xls
 6fa4cf3c98a5bea2e204ce067d886c463291ab65187010fa5fb95246b7b3ec3e  hdr_informe_turistico2026-05.pdf.txt

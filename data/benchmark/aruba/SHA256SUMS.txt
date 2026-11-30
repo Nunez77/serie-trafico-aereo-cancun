@@ -1,3 +1,4 @@
+# ALCANCE: sello PARCIAL, medido el 2026-11-30: cubre 3 de 4 archivos de su carpeta, 3 archivos enumerados abajo. NO cubre: FUENTE.md.
 25259166eaca0c7efdf944db16e3d23ae3fc1acaaf11741e0144e6fd85c57f1e  ATA-MONTHLY-REPORT-MAY-2026.pdf
 80a903f5ac508275f2be38261bac70607a577f3105599bbb9adc9879d9708de0  ATA-Annual-Report-2025.pdf
 b95d2a19df06fd8a09be8b3401f6a453a8f196fe68434d574c9e9a0a2cd410c2  ATA-MONTHLY-REPORT-APRIL-2026.pdf

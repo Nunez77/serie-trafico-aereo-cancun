@@ -1,3 +1,4 @@
+# ALCANCE: sello PARCIAL, medido el 2026-11-30: cubre 3 de 57 archivos de su carpeta, 3 archivos enumerados abajo. NO cubre: FUENTE.md; aruba/ (4, con sello propio); bahamas/ (7, con sello propio); curazao/ (5, con sello propio); emisores/ (15, con sello propio); jamaica/ (2, con sello propio); republica_dominicana/ (20, con sello propio).
 cf8afdf7ed64981d10cce634cd1af7ecb82497f29c58fecfa473d0759ededdad  Informe-Estadistico-del-Transporte-Aero_2025.pdf
 a05653f2f8d11d461418d0a477e5dab3f98d2c3bee0087d0377d52d7ff891618  Reporte-Historico-2005-jun.-2026.pdf
 d44e9a554859e717a4f9b3fd685149203c8888f391efc6769238f43deabedb58  Reporte-Historico-2005-jun.-2026.xlsx

@@ -1,3 +1,4 @@
+# ALCANCE: sello PARCIAL, medido el 2026-11-30: cubre 4 de 5 archivos de su carpeta, 4 archivos enumerados abajo. NO cubre: FUENTE.md.
 60b0ddd68bf0540105ab17f6367005749f21bdf9c3cd76d30959897b16e8c494  Curacao-Tourism-Performance-June-2026.pdf
 649d404c65c48d188f08e18703a8d527093101f52b8473fe67e79128307b36b3  Stayover-visitor-arrivals-Performance-May-2025.pdf
 7f2d0e9bb597af6c7dd79ac40d57ec76393c9902327dd07a39991edc73e610fe  Visitor-Arrivals-V01-May-2026.pdf

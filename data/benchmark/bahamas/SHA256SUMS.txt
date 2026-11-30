@@ -1,3 +1,4 @@
+# ALCANCE: sello PARCIAL, medido el 2026-11-30: cubre 6 de 7 archivos de su carpeta, 6 archivos enumerados abajo. NO cubre: FUENTE.md.
 06315d2e86a68d23ebba823705d2a2ea89c00959869f8c876618a4e18649ea6a  Fran_Bahamas_Visitor_Arrivals_2025_12.pdf
 3ad5166153887779932ad8088d905f32c45ec14d625208a451a403d4faa9eb3a  Bahamas_Visitor_Arrivals_2026_4.pdf
 5cbaf92e2b0ae01e9001710172d06eb62a1cb28fb5c356eeadecf89fd2f27a46  fran_Air_Sea_Landed_and_Cruise_Arrivals_2025_5.pdf

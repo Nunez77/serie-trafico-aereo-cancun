@@ -1,3 +1,4 @@
+# ALCANCE: sello PARCIAL, medido el 2026-11-30: cubre 14 de 15 archivos de su carpeta, 14 archivos enumerados abajo. NO cubre: FUENTE.md.
 1e7e421de5042e1a8d0a0bf6547def131979f86534b95cf423d35a98e1da3f9e  ntto_siat_2025_annual_B1_overseas_outbound.xlsx
 283008d3114c8775653514a53aca2f757b483bfaffb989054ef8764792594e78  statcan_24100053_canadian_returns.json
 3e265b9f85595a7e44efd2e1e26ee28687ec19d862afa5ba7e7e01855c278136  ntto_news_listing.html
