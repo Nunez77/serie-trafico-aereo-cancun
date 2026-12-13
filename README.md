@@ -114,8 +114,11 @@ extracción del enlace va en Python (`_upm_href.py`). Registra cada corrida en
 `data/upm/archive.log`.
 
 Cadencia: el acumulado del mes M se publica alrededor del día 7 del mes M+2
-(evidencia: el archivo ene-may 2026 quedó guardado el 2026-07-07). El archivador
-corre el **día 15** para dar margen.
+(evidencia: el archivo ene-may 2026 quedó guardado el 2026-07-07), pero no en
+fecha fija: el 2-dic-2026 salió ene-oct. Desde el 13-dic-2026 el archivador corre
+**cada lunes a las 09:15 UTC** (antes, el día 15 de cada mes): una versión puede
+perderse sólo si UPM publica dos veces en la misma semana. Las corridas sin
+novedad no commitean nada.
 
 ### Dónde corre: cron en el VPS (activo)
 
@@ -126,15 +129,19 @@ duerme se pierde la corrida del mes y UPM ya sobrescribió el archivo.
 |---|---|
 | Clon | `/opt/upm-archive` (este repo, rama `main`) |
 | Envoltura | `scripts/upm_cron.sh` (corre UPM y SEDETUR; si una falla, la otra sigue) |
-| Crontab (root) | `15 9 15 * * /opt/upm-archive/scripts/upm_cron.sh` |
+| Crontab (root) | `15 9 * * 1 /opt/upm-archive/scripts/upm_cron.sh` (lunes 09:15 UTC; hasta el 13-dic-2026, `15 9 15 * *`) |
 | Log | `/var/log/upm-archive.log` |
 | Credencial | deploy key SSH de solo este repo (`vps-archivador-upm`, con escritura), alias `github-upm` en `/root/.ssh/config` |
 
 El wrapper hace pull, corre los dos archivadores (UPM y SEDETUR) y, **solo si
 apareció material nuevo**, commitea y empuja. El `git add` está acotado a
-`data/upm/` (`*.xls`, `*.xls.hdr`, `SHA256SUMS.txt`, `capturas.tsv`) y `data/sedetur/*.pdf`: en este repo hay trabajo en otras
+`data/upm/` (`*.xls`, `*.xls.hdr`, `FALLO_UPM_*.txt`, `SHA256SUMS.txt`, `capturas.tsv`) y `data/sedetur/*.pdf`: en este repo hay trabajo en otras
 carpetas y el cron no debe arrastrarlo. Si una fuente falla, la otra sigue y el
-wrapper sale con código 2. Si el push falla, lo archivado ya quedó en disco y el
+wrapper sale con código 2. Si falla la de UPM, el wrapper escribe
+`data/upm/FALLO_UPM_AAAAMMDD.txt` (fecha UTC) con la salida del archivador y sus
+líneas de `archive.log` de esa corrida, y lo commitea y empuja: el fallo queda a
+la vista en el repo y no sólo en el log del VPS. Un segundo fallo el mismo día se
+añade al mismo archivo. Si el push falla, lo archivado ya quedó en disco y el
 log lo anota; se recupera a mano.
 
 ```bash

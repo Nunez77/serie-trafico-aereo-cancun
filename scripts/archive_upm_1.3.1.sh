@@ -25,7 +25,7 @@
 # Años: el del año en curso y, de enero a abril, también el anterior (el
 # acumulado de diciembre del año Y sale en febrero de Y+1, en la página de Y).
 #
-# Cadencia: el acumulado del mes M se publica ~día 7 del mes M+2. Corre el día 15
+# Cadencia: el acumulado del mes M se publica ~día 7 del mes M+2. Corre cada lunes
 # por cron en el VPS (ver scripts/upm_cron.sh). El host portales.segob.gob.mx
 # tenía el cert TLS mal encadenado -> curl -k (upm_131.py lo probó sin -k el
 # 13-dic-2026 y respondió; se deja -k para no romper el cron).
