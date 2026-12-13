@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Valida un .xls del Cuadro 1.3.1 de UPM y deriva su periodo (año, último mes).
 Uso: python3 _upm_check.py <ruta.xls>
-Imprime "OK <YYYY> <MM>" si es válido, o "INVALID <motivo>" si no.
-El script de archivo (archive_upm_1.3.1.sh) usa esta salida para nombrar sin
-sobrescribir: c131_YYYY_MM.xls."""
+Imprime "OK <YYYY> <MM> <total Cancún>" si es válido, o "INVALID <motivo>" si no.
+El periodo es el que dice el TÍTULO, que puede no ser el de las cifras (el del
+2-dic-2026 dice ene-dic y trae ene-oct): desde el 13-dic-2026 el archivador ya no
+nombra con él, solo lo anota en data/upm/capturas.tsv junto con el total de Cancún."""
 import sys, re
 try:
     import xlrd
@@ -44,7 +45,16 @@ def main():
     mes=MES.get(m.group(1))
     if not mes:
         print(f"INVALID mes_desconocido_{m.group(1)}"); return
-    print(f"OK {m.group(2)} {mes:02d}")
+    # total de Cancún (fila «Total»), para cotejar el título contra las cifras
+    tot="NA"
+    for r in range(min(8,sh.nrows)):
+        cs=[c for c in range(sh.ncols) if "ancún" in str(sh.cell_value(r,c))]
+        if cs:
+            for rr in range(r+1,sh.nrows):
+                if "Total" in " ".join(str(x) for x in sh.row_values(rr)[:3]) and isinstance(sh.cell_value(rr,cs[0]),float):
+                    tot=f"{sh.cell_value(rr,cs[0]):.0f}"; break
+            break
+    print(f"OK {m.group(2)} {mes:02d} {tot}")
 
 if __name__=="__main__":
     main()

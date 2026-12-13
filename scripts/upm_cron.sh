@@ -54,7 +54,7 @@ if [ -z "$(git status --porcelain -- data/upm data/sedetur)" ]; then
 fi
 
 nuevos="$(git status --porcelain -- data/upm data/sedetur | awk '{print $2}' | tr '\n' ' ')"
-git add -- 'data/upm/*.xls' 'data/sedetur/*.pdf' 'data/sedetur/SHA256SUMS.txt'
+git add -- 'data/upm/*.xls' 'data/upm/*.xls.hdr' 'data/upm/SHA256SUMS.txt' 'data/upm/capturas.tsv' 'data/sedetur/*.pdf' 'data/sedetur/SHA256SUMS.txt'
 if git diff --cached --quiet; then
   log "cambios en data/ pero nada archivable (¿solo los logs?); nada que commitear"
   log "fin"

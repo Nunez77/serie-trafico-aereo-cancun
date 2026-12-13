@@ -58,7 +58,8 @@ output/
   intl_paxvuelo_mensual_{1600,800}.png / .svg     Pax por vuelo mensual, Cancún intl (AFAC)
   upm_cancun_nacionalidad_2026_ene-may.csv        Extracto tidy del Cuadro 1.3.1 (Cancún)
 data/upm/
-  c131_YYYY_MM.xls           Snapshots archivados del Cuadro 1.3.1 de UPM (ver archivador)
+  c131_AAAA_lmAAAAMMDD.xls   Snapshots del Cuadro 1.3.1 de UPM, por Last-Modified (+ .hdr, SHA256SUMS.txt, capturas.tsv)
+  c131_YYYY_MM.xls           Los tres de antes del 13-dic-2026, por periodo del título (cotejados, ver archivador)
 data/sedetur/
   como_vamos_*.pdf           Los 80 "¿Cómo vamos?" de SEDETUR + SHA256SUMS.txt
 data/benchmark/
@@ -93,9 +94,22 @@ en la ventana relevante. Conclusión operativa: **UPM sobrescribe, nosotros
 archivamos**.
 
 `scripts/archive_upm_1.3.1.sh` baja el cuadro vigente (curl -k, el host tiene el
-cert TLS mal encadenado), valida estructura y periodo con `xlrd`, y lo guarda en
-`data/upm/c131_YYYY_MM.xls` **sin sobrescribir** (idempotente; si el periodo ya
-está archivado, no hace nada). La página viene en Latin-1, no UTF-8, por lo que la
+cert TLS mal encadenado), valida estructura con `xlrd`, y lo guarda en
+`data/upm/c131_AAAA_lmAAAAMMDD.xls` (año del cuadro y fecha del **Last-Modified**)
+**sin sobrescribir**, con sus cabeceras en `.hdr` y su hash en
+`data/upm/SHA256SUMS.txt`. Si el mismo contenido ya está guardado, no hace nada.
+De enero a abril prueba también la página del año anterior, donde sale el
+acumulado de diciembre.
+
+**No se nombra por el periodo del título (13-dic-2026).** El archivo publicado el
+2-dic-2026 dice «enero-diciembre de 2026» y trae enero-octubre (Cancún 7,419,993
+contra 6,831,618 en ene-sep). Con el nombre por título se habría guardado como
+`c131_2026_12.xls` y el ene-dic de verdad se habría saltado por «ya existe». El
+periodo del título y el total de Cancún van a `data/upm/capturas.tsv` solo como
+referencia. Mismo método que `pulse-pronostico-2027/bin/upm_131.py`. Los tres
+archivos de antes (`c131_2025_12`, `c131_2026_05`, `c131_2026_09`) conservan su
+nombre: cotejados contra los pasajeros internacionales de Cancún de AFAC, su
+título coincide con sus cifras, y hay scripts que los leen por ese nombre. La página viene en Latin-1, no UTF-8, por lo que la
 extracción del enlace va en Python (`_upm_href.py`). Registra cada corrida en
 `data/upm/archive.log`.
 
@@ -118,7 +132,7 @@ duerme se pierde la corrida del mes y UPM ya sobrescribió el archivo.
 
 El wrapper hace pull, corre los dos archivadores (UPM y SEDETUR) y, **solo si
 apareció material nuevo**, commitea y empuja. El `git add` está acotado a
-`data/upm/*.xls` y `data/sedetur/*.pdf`: en este repo hay trabajo en otras
+`data/upm/` (`*.xls`, `*.xls.hdr`, `SHA256SUMS.txt`, `capturas.tsv`) y `data/sedetur/*.pdf`: en este repo hay trabajo en otras
 carpetas y el cron no debe arrastrarlo. Si una fuente falla, la otra sigue y el
 wrapper sale con código 2. Si el push falla, lo archivado ya quedó en disco y el
 log lo anota; se recupera a mano.
